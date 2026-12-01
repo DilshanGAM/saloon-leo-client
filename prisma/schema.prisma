@@ -18,6 +18,9 @@ enum  Role {
   CUSTOMER
 }
 enum Permission {
+  ALL
+  CREATE_PRODUCT
+  MANAGE_PRODUCT
   CREATE_STAFF
   READ_STAFF
   UPDATE_STAFF

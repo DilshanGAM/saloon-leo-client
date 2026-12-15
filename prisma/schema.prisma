@@ -48,28 +48,30 @@ model User {
   status Status @default(ACTIVE)
   createdAt DateTime @default(now())
   lastLogin DateTime?
-  
-
   medias Media[]
 }
 
 enum MediaType {
   IMAGE
   VIDEO
-  AUDIO
   DOCUMENT
+}
+
+enum StorageService {
+  AWS_S3
+  SUPABASE
 }
 
 model Media{
 
   id String @id @default(uuid())
-  url String
+  index Int @unique @default(autoincrement())
   type MediaType
   name String
+  storageService StorageService
   createdAt DateTime @default(now()) 
   createdByUserId String?
-  productId String?  
-  //Foreign Key Constraint
+  productId String?
   createdByUser User? @relation( fields:[createdByUserId] , references:[id] )
   product Product? @relation( fields:[productId] , references:[id] )
 }
